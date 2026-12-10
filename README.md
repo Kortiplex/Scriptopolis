@@ -23,7 +23,7 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
 Run in Arch Linux on WSL as root:
 
 ```bash
-cd /mnt/c/Users/<your-username-here>/Projects/Code/Scriptopolis/new_machine
+cd /mnt/c/Users/<your-username-here>/path/to/Scriptopolis/new_machine
 chmod +x quick-setup.sh
 ./quick-setup.sh
 ```

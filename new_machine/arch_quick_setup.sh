@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT_PASSWORD="<your-root-password-here>"
-DEV_USER="kortiplex"
+DEV_USER="<your-username-here>"
 DEV_PASSWORD="<your-password-here>"
 
 PACMAN_PACKAGES=(
@@ -33,6 +33,13 @@ as_user() {
 ensure_root() {
 	if [[ "$(id -u)" -ne 0 ]]; then
 		echo "This script must run as root." >&2
+		exit 1
+	fi
+}
+
+ensure_config_set() {
+	if [[ "$ROOT_PASSWORD$DEV_USER$DEV_PASSWORD" == *"<your-"* ]]; then
+		echo "Edit ROOT_PASSWORD, DEV_USER and DEV_PASSWORD at the top of this script before running it." >&2
 		exit 1
 	fi
 }
@@ -222,6 +229,7 @@ EOF
 
 main() {
 	ensure_root
+	ensure_config_set
 	init_pacman
 	set_passwords
 	ensure_sudoers_for_wheel
